@@ -5,8 +5,8 @@ A responsive interactive comments app with full CRUD functionality, voting syste
 ### Screenshot ![](./screenshot.jpg)
 
 ## Links
-- **Solution URL:** [https://github.com/ammar-antar/interactive-comments-section]  
-- **Live Site URL:** [Add your Live URL here]
+- **Solution URL:** [https://github.com/ammar-antar/interactive-comments]  
+- **Live Site URL:** [https://ammar-antar.github.io/interactive-comments/]
 
 ## Built with
 - HTML5
