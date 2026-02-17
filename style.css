@@ -1,0 +1,293 @@
+:root {
+    --moderate-blue: hsl(238, 40%, 52%);
+    --soft-red: hsl(358, 79%, 66%);
+    --light-grayish-blue: hsl(239, 57%, 85%);
+    --dark-blue: hsl(212, 24%, 26%);
+    --grayish-blue: hsl(211, 10%, 45%);
+    --light-gray: hsl(223, 19%, 93%);
+    --very-light-gray: hsl(228, 33%, 97%);
+    --white: hsl(0, 0%, 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background: var(--very-light-gray);
+    padding: 20px;
+}
+
+.container {
+    max-width: 730px;
+    margin: 0 auto;
+}
+
+/* Card Layout */
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.card textarea {
+    font-family: inherit;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    border: 1px solid var(--moderate-blue);
+    border-radius: 4px;
+    align-self: stretch;
+    line-height: 1.4;
+    overflow-y: auto;
+    resize: vertical;
+}
+
+.card textarea:focus {
+    outline: none;
+    border: 2px solid var(--moderate-blue);
+}
+
+.reply-container {
+    border-left: 2px solid var(--light-gray);
+    margin-left: 40px;
+    padding-left: 40px;
+}
+
+/* Score Controls */
+.score-box {
+    background: var(--very-light-gray);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    height: fit-content;
+}
+
+.score-box button {
+    border: none;
+    background: none;
+    color: var(--light-grayish-blue);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition-duration: 0.2s;
+}
+
+.score-box button:hover {
+    color: var(--moderate-blue);
+}
+
+.score-box span {
+    color: var(--moderate-blue);
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+/* Content Styling */
+.content-wrapper {
+    flex: 1;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info img {
+    width: 32px;
+}
+
+.username {
+    color: var(--dark-blue);
+    font-weight: 700;
+}
+
+.you-tag {
+    background: var(--moderate-blue);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+}
+
+.comment-text {
+    color: var(--grayish-blue);
+    line-height: 1.4;
+}
+
+.replying-to {
+    color: var(--moderate-blue);
+    font-weight: 700;
+}
+
+.reply-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Buttons */
+.btn-primary {
+    font-family: inherit;
+    background: var(--moderate-blue);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition-duration: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: hsla(238, 40%, 52%, 0.521);
+}
+
+.action-btn {
+    font-family: inherit;
+    background: none;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn:hover {
+    color: hsla(238, 40%, 52%, 0.404);
+}
+
+.reply-btn,
+.edit-btn {
+    color: var(--moderate-blue);
+    cursor: pointer;
+}
+
+.reply-btn {
+    font-weight: 700;
+    font-style: italic;
+}
+
+.delete-btn {
+    color: var(--soft-red);
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: hsla(358, 79%, 66%, 0.534);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 380px;
+}
+
+.modal-card p {
+    margin-block: 1rem;
+    line-height: 1.4;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-gray {
+    background: var(--grayish-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    flex: 1;
+    border-radius: 8px;
+}
+
+.btn-red {
+    background: var(--soft-red);
+    color: white;
+    border: none;
+    padding: 12px;
+    flex: 1;
+    border-radius: 8px;
+}
+
+/* Desktop vs Mobile Adjustments */
+@media (max-width: 600px) {
+    .card {
+        flex-direction: column-reverse;
+        position: relative;
+    }
+
+    .score-box {
+        flex-direction: row;
+        width: fit-content;
+        align-self: flex-start;
+        padding: 5px 15px;
+        gap: 15px;
+    }
+
+    .header .action-btns {
+        position: absolute;
+        bottom: 25px;
+        right: 20px;
+    }
+
+    .add-comment-card,
+    .reply-input-wrapper {
+        flex-direction: column;
+    }
+
+    .reply-container {
+        margin-left: 10px;
+        padding-left: 20px;
+    }
+}
+
+/* Footer */
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
